@@ -18,7 +18,7 @@ public class CreateUsersTable {
                 mobile  VARCHAR(13) NOT NULL,
                 email   VARCHAR(100) NOT NULL UNIQUE,
                 password_hash   TEXT NOT NULL,
-                role    VARCHAR(13) NOT NULL CHECK (role IN ('Administrator', 'Viewer'))  
+                role    VARCHAR(13) NOT NULL CHECK (role IN ('Manager', 'Administrator', 'Viewer'))  
             )
         """;
 
