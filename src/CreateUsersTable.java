@@ -18,7 +18,9 @@ public class CreateUsersTable {
                 mobile  VARCHAR(13) NOT NULL,
                 email   VARCHAR(100) NOT NULL UNIQUE,
                 password_hash   TEXT NOT NULL,
-                role    VARCHAR(13) NOT NULL CHECK (role IN ('Manager', 'Administrator', 'Viewer'))  
+                role    VARCHAR(13) NOT NULL CHECK (role IN ('Manager', 'Administrator', 'Viewer')),
+                is_active   BOOLEAN NOT NULL DEFAULT TRUE,
+                created_at TIMESTAMPTZ NOT NULL DEFAULT now()
             )
         """;
 
