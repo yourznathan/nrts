@@ -12,7 +12,7 @@ public class CreateUsersTable {
 
         String sql = """
             CREATE TABLE IF NOT EXISTS users (
-                userid  INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+                user_id  INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
                 username    VARCHAR(50) NOT NULL UNIQUE,
                 gender  VARCHAR(6) NOT NULL CHECK (gender IN ('Male', 'Female')),
                 mobile  VARCHAR(13) NOT NULL,
