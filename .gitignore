@@ -1,3 +1,4 @@
 test-passwords.txt
 *.class
 lib/*.jar
+lib/javafx-sdk-*/
