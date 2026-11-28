@@ -1,12 +1,8 @@
-# NRTS — Network Resource Tracking System
+# NRTS: Network Resource Tracking System
 
 > **Status: in development.** This is a final-year project (SCI 400, Catholic University of Eastern Africa). Only the database and user-management parts are built so far. Everything else below is the planned design.
 
 NRTS monitors the computers in a lab from one central server. A small agent on each PC reports CPU, memory, disk and network usage. The server stores the readings, raises alerts and shows lab staff which machines are online and ready for use.
-
-<p align="center">
-  <img src="images/users_form_saved.png" alt="The NRTS Add User form after saving a Manager account" width="360">
-</p>
 
 ## What works today
 
@@ -18,7 +14,7 @@ NRTS monitors the computers in a lab from one central server. A small agent on e
 | Add User form | A JavaFX window that adds a Viewer, Administrator or Manager and reports duplicates clearly |
 | Remote access | Tested connecting to the database from an Ubuntu virtual machine |
 
-Passwords are never written in the code. Every program asks for the database password in the terminal, and the typed characters are not shown.
+Passwords are never written in the code. Every program asks for the database password in the terminal and the typed characters are not shown.
 
 ## Planned
 
