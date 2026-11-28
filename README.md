@@ -63,10 +63,11 @@ These steps are for Windows PowerShell, run from the project folder.
    ```powershell
    java -cp lib\postgresql-42.7.14.jar src\testscripts\ConnectTest.java
    java -cp lib\postgresql-42.7.14.jar src\testscripts\CreateUsersTable.java
-   java -cp lib\postgresql-42.7.14.jar src\testscripts\SeedUsers.java
+   javac src\PasswordHasher.java src\testscripts\SeedUsers.java
+   java -cp "src;src\testscripts;lib\postgresql-42.7.14.jar" SeedUsers
    ```
 
-   `SeedUsers` saves the test passwords to `test-passwords.txt`. This file is in `.gitignore`, so it is never committed.
+   `SeedUsers` is compiled first because it uses `PasswordHasher`, which is in another folder. It saves the test passwords to `test-passwords.txt`. This file is in `.gitignore`, so it is never committed.
 
 4. Compile and open the Add User form:
 
