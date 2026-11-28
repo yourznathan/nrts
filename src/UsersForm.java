@@ -66,7 +66,7 @@ public class UsersForm extends Application {
             statusLabel.setText("");
         });
 
-        // What happens when Save is clicked: insert the iser and report the result
+        // What happens when Save is clicked: insert the user and report the result
         saveButton.setOnAction(event -> {
             RadioButton chosen = (RadioButton) genderGroup.getSelectedToggle();
             String gender = (chosen == null) ? null : chosen.getText(); // null = none chosen

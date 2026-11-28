@@ -48,6 +48,7 @@ src/
     HelloFX.java          Checks that JavaFX runs
 images/                   Screenshots of each step working
 lib/                      Libraries (not in the repository; see below)
+out/                      Compiled classes (not in the repository)
 ```
 
 ## Running it
@@ -63,17 +64,17 @@ These steps are for Windows PowerShell, run from the project folder.
    ```powershell
    java -cp lib\postgresql-42.7.14.jar src\testscripts\ConnectTest.java
    java -cp lib\postgresql-42.7.14.jar src\testscripts\CreateUsersTable.java
-   javac src\PasswordHasher.java src\testscripts\SeedUsers.java
-   java -cp "src;src\testscripts;lib\postgresql-42.7.14.jar" SeedUsers
+   javac -d out src\PasswordHasher.java src\testscripts\SeedUsers.java
+   java -cp "out;lib\postgresql-42.7.14.jar" SeedUsers
    ```
 
-   `SeedUsers` is compiled first because it uses `PasswordHasher`, which is in another folder. It saves the test passwords to `test-passwords.txt`. This file is in `.gitignore`, so it is never committed.
+   `SeedUsers` is compiled first because it uses `PasswordHasher`, which is in another folder. The `-d out` option puts the compiled classes in an `out` folder instead of next to the source files. It saves the test passwords to `test-passwords.txt`. This file is in `.gitignore`, so it is never committed.
 
 4. Compile and open the Add User form:
 
    ```powershell
-   javac --module-path lib\javafx-sdk-25.0.5.1\lib --add-modules javafx.controls src\UsersForm.java src\PasswordHasher.java
-   java --module-path lib\javafx-sdk-25.0.5.1\lib --add-modules javafx.controls --enable-native-access=javafx.graphics -cp "src;lib\postgresql-42.7.14.jar" UsersForm
+   javac -d out --module-path lib\javafx-sdk-25.0.5.1\lib --add-modules javafx.controls src\UsersForm.java src\PasswordHasher.java
+   java --module-path lib\javafx-sdk-25.0.5.1\lib --add-modules javafx.controls --enable-native-access=javafx.graphics -cp "out;lib\postgresql-42.7.14.jar" UsersForm
    ```
 
 The programs connect as `postgres` on `localhost:5432`. To use another server, change `host` in the test scripts, or `url` in `UsersForm.saveUser`.
