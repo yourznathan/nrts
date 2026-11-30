@@ -118,7 +118,7 @@ public class UsersForm extends Application {
 
     public static void main(String[] args) {
         // Password is asked before the window opens
-        dbPassword = System.console().readPassword("Password for postgres: ");
+        dbPassword = System.console().readPassword("Password for nrts_app: ");
         launch(args);
     }
     
@@ -127,7 +127,7 @@ public class UsersForm extends Application {
         String url = "jdbc:postgresql://localhost:5432/nrts";
         String sql = "INSERT INTO users (username, gender, mobile, email, password_hash, role)" + "VALUES (?, ?, ?, ?, ?, ?)";
 
-        try (Connection conn = DriverManager.getConnection(url, "postgres", new String(dbPassword));
+        try (Connection conn = DriverManager.getConnection(url, "nrts_app", new String(dbPassword));
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, username);
             ps.setString(2, gender);

@@ -70,14 +70,27 @@ These steps are for Windows PowerShell, run from the project folder.
 
    `SeedUsers` is compiled first because it uses `PasswordHasher`, which is in another folder. The `-d out` option puts the compiled classes in an `out` folder instead of next to the source files. It saves the test passwords to `test-passwords.txt`. This file is in `.gitignore`, so it is never committed.
 
-4. Compile and open the Add User form:
+4. Create `nrts_app`, the limited account the form connects as. In SQL Shell (psql), log in as `postgres` to the `nrts` database and run:
+
+   ```sql
+   CREATE ROLE nrts_app LOGIN;
+   \password nrts_app
+   REVOKE ALL ON DATABASE nrts FROM PUBLIC;
+   GRANT CONNECT ON DATABASE nrts TO nrts_app;
+   GRANT USAGE ON SCHEMA public TO nrts_app;
+   GRANT INSERT ON users TO nrts_app;
+   ```
+
+   `\password` asks for the new password without showing it, so it never ends up in the command history. The account can add users but cannot read or change them.
+
+5. Compile and open the Add User form:
 
    ```powershell
    javac -d out --module-path lib\javafx-sdk-25.0.5.1\lib --add-modules javafx.controls src\UsersForm.java src\PasswordHasher.java
    java --module-path lib\javafx-sdk-25.0.5.1\lib --add-modules javafx.controls --enable-native-access=javafx.graphics -cp "out;lib\postgresql-42.7.14.jar" UsersForm
    ```
 
-The programs connect as `postgres` on `localhost:5432`. To use another server, change `host` in the test scripts, or `url` in `UsersForm.saveUser`.
+The test scripts connect as `postgres` and the form connects as `nrts_app`, both on `localhost:5432`. To use another server, change `host` in the test scripts, or `url` in `UsersForm.saveUser`.
 
 ## Author
 
